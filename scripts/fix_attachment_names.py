@@ -102,7 +102,9 @@ for nb_root, resdirs in notebooks.items():
         txt = open(md, encoding="utf-8").read()
         out = txt
         for needle, repl, new in targets:
-            pat = re.compile(r'(!?)\[unknown_filename[^\]]*\]\((\.?/?)' + re.escape(needle))
+            # Consume the link's closing ')' too (trailing \)) — the replacement re-adds it,
+            # so without this the original paren was left behind as a doubled '))'.
+            pat = re.compile(r'(!?)\[unknown_filename[^\]]*\]\((\.?/?)' + re.escape(needle) + r'\)')
             out, n = pat.subn(lambda m, new=new, repl=repl: f"{m.group(1)}[{new}]({m.group(2)}{repl})", out)
             if n:
                 referenced.add(needle)

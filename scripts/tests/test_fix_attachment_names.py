@@ -238,6 +238,18 @@ def test_unbalanced_parens_in_title():
     assert "WARNING" not in r.stderr, r.stderr                            # not reported as orphan
 
 
+def test_link_has_single_closing_paren():
+    """Regression: the rewrite must not leave a doubled ')'. The pattern consumed the
+    target path but not the link's closing paren, while the replacement emitted its own —
+    so every restored link came out as `](target))`. The _links() helper parses past the
+    stray paren, which is why the other tests never caught it; assert on the raw text."""
+    md_dir, _ = _run()
+    for nb, note in [("Projects", "Inbox"), ("Resources", "Inbox"), ("Mixed", "Stuff")]:
+        txt = open(os.path.join(md_dir, nb, f"{note}.md"), encoding="utf-8").read()
+        assert "))" not in txt, f"{nb}/{note} has a doubled closing paren: {txt!r}"
+        assert "unknown_filename" not in txt, txt
+
+
 if __name__ == "__main__":
     failures = 0
     for name, fn in sorted(globals().items()):
