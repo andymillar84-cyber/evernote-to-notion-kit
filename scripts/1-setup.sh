@@ -9,7 +9,9 @@ python3 -m venv "$VENV"
 
 echo "→ Installing evernote-backup (+certifi)"
 # --isolated + PIP_USER=0 defeat a globally-forced pip --user (which errors inside a venv).
-PIP_USER=0 "$VENV/bin/pip" install --isolated -q --upgrade pip certifi evernote-backup
+# evernote-backup is pinned (like Yarle in 4-convert.sh) so a future release can't change its
+# CLI/log output, which 3-extract.sh parses to list notebooks. Bump deliberately + re-test.
+PIP_USER=0 "$VENV/bin/pip" install --isolated -q --upgrade pip certifi "evernote-backup==1.13.1"
 
 echo "→ Writing cert-safe wrapper at ~/.local/bin/eb"
 mkdir -p "$HOME/.local/bin"

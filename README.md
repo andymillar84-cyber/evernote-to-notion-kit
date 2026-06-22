@@ -21,7 +21,7 @@ You don't run commands yourself — your AI assistant does.
 
 ## What's been tested
 
-End-to-end on 2026-06-22 (python.org + Homebrew macOS): **install → browser login → sync → export → convert → manifest → live Notion import**, validated on a **39-note, 2-notebook "nasty" corpus** plus **26 unit tests**.
+End-to-end on 2026-06-22 (python.org + Homebrew macOS): **install → browser login → sync → export → convert → manifest → live Notion import**, validated on a **39-note, 2-notebook "nasty" corpus** plus **27 unit tests**.
 
 **Verified:** note titles (incl. parentheses, colons, slashes, emoji, unicode), body text, notebook structure, the **1.1.1 numbering tree** (rebuilt as nested Notion pages), **tags**, **created/updated dates**, **rich text** (bold/italic, headings, lists, tables, code, blockquotes), **web clips** (incl. source URL), and **attachments + real filenames** (19+ types incl. images, duplicates, spaces; multi-notebook).
 **Known limitations:** note-to-note internal links survive as titled (non-clickable) links; nested-tag hierarchy flattens to leaf names; iPhone `.heic` usually arrives as `.jpg`; reminders don't survive ENEX. `AGENTS.md` (Step 5) has the full honest list.

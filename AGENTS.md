@@ -74,7 +74,7 @@ Runs Yarle (**pinned** to a known-good version so an upstream release can't sile
 
 🚦 **STOP and review before touching Notion.** Open `~/evernote-export/markdown/`, report the note/notebook counts, and spot-check a few notes together — including one with an attachment and (if there is one) a web clip. **Get an explicit "looks good" before continuing to Step 6.** Be honest about what is proven vs. assumed — don't overstate fidelity.
 
-**Verified** (39-note multi-notebook "nasty" corpus + 26 unit tests + a live Notion dress-rehearsal):
+**Verified** (39-note multi-notebook "nasty" corpus + 27 unit tests + a live Notion dress-rehearsal):
 - ✅ Note **titles** — incl. parentheses, colons, slashes, emoji, and unicode — plus **body text** and **notebook folders**.
 - ✅ The **"1.1.1" numbering tree** (rebuilt as nested pages in Notion at Step 6).
 - ✅ **Tags** and **created/updated dates** — carried from the authoritative ENEX into the manifest/properties.
