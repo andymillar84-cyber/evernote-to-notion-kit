@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Local scratch (the export lands in ~/evernote-export, outside the repo — listed for safety)
+/evernote-export/
+/evernote-demo/
+/evernote-nasty/
+/evernote-nasty-verify/
